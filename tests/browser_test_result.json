@@ -1,0 +1,167 @@
+{
+ "generatedAt": "2026-12-02T14:20:34.936Z",
+ "page": "file:///D:/Workbuddy huancun/2026-12-02-21-41-51/p值判官_课程大作业/01_网页项目源代码/index.html",
+ "browser": "Microsoft Edge (headless, CDP)",
+ "total": 31,
+ "pass": 31,
+ "fail": 0,
+ "consoleErrors": [],
+ "pageErrors": [],
+ "checks": [
+  {
+   "name": "页面标题正确",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "统计模块加载成功",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "规则库 41 条规则全部载入",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "示例数据 8 组",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "帮助条目渲染 10 条",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "初始为空状态（无占位假数据）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "结果区展开",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "评审等级为\"实际价值有限\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "p 值卡已填充且小于 0.05",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "6 张图表中 5 张可见、1 张按类型隐藏",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "图表 SVG 已实际绘制",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "规则表已填充",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "报告预览已生成",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "自动切换为卡方检验",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "直方图/箱线图按类型隐藏",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "转化率对比图已绘制",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "MME 单位显示为\"个百分点\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "数值计数提示正确（各 10 个）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "多分隔符（逗号/空格/换行）均被识别",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "手动分析完成并输出结果",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "α = 0.10 生效（页面记录了 α）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "把 MME 设为 50 后结论变为\"价值有限\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "触发多重比较风险规则 DES-01",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "结论升级为\"存在明显分析风险\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "无有效数值时给出中文错误提示",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "清空按钮可恢复初始状态",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "报告包含关键章节",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Markdown 报告长度合理（> 3000 字符）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "移动端无横向溢出",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "移动端导航折叠（隐藏横向菜单）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "无 JavaScript 运行时错误",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

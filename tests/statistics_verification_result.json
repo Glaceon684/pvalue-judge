@@ -1,0 +1,1768 @@
+{
+ "generatedAt": "2026-12-02T14:19:25.220Z",
+ "total": 176,
+ "pass": 176,
+ "fail": 0,
+ "rows": [
+  {
+   "case": "分布",
+   "metric": "t.cdf(2, df=10)",
+   "reference": 0.9633059826146299,
+   "actual": 0.9633059826146297,
+   "absError": 1.1102230246251565e-16,
+   "tolerance": 1e-10,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "分布",
+   "metric": "t.ppf(0.975, df=7)",
+   "reference": 2.364624251592784,
+   "actual": 2.3646242515926175,
+   "absError": 1.6653345369377348e-13,
+   "tolerance": 1e-8,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "分布",
+   "metric": "chi2.cdf(5, df=3)",
+   "reference": 0.8282028557032665,
+   "actual": 0.8282028557032666,
+   "absError": 1.1102230246251565e-16,
+   "tolerance": 1e-10,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "分布",
+   "metric": "chi2.ppf(0.95, df=4)",
+   "reference": 9.487729036781154,
+   "actual": 9.487729036780745,
+   "absError": 4.085620730620576e-13,
+   "tolerance": 1e-8,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "分布",
+   "metric": "norm.cdf(1.96)",
+   "reference": 0.9750021048517795,
+   "actual": 0.9750021048517796,
+   "absError": 1.1102230246251565e-16,
+   "tolerance": 1e-12,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "分布",
+   "metric": "norm.ppf(0.975)",
+   "reference": 1.959963984540054,
+   "actual": 1.9599639845400556,
+   "absError": 1.5543122344752192e-15,
+   "tolerance": 1e-10,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "分布",
+   "metric": "norm.cdf(3.3)",
+   "reference": 0.9995165758576162,
+   "actual": 0.9995165758576162,
+   "absError": 0,
+   "tolerance": 1e-10,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "分布",
+   "metric": "norm.ppf(0.9999)",
+   "reference": 3.719016485455709,
+   "actual": 3.719016485455677,
+   "absError": 3.197442310920451e-14,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "分布",
+   "metric": "beta.cdf(0.3, 2, 5)",
+   "reference": 0.5798250000000003,
+   "actual": 0.5798250000000019,
+   "absError": 1.6653345369377348e-15,
+   "tolerance": 1e-10,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "分布",
+   "metric": "nct.cdf(1.5, df=20, ncp=2)",
+   "reference": 0.30676408350380396,
+   "actual": 0.30676408349475537,
+   "absError": 9.048595206451182e-12,
+   "tolerance": 0.0001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "分布",
+   "metric": "fisher_exact([[3,12],[9,11]])",
+   "reference": 0.16291911647862703,
+   "actual": 0.1629191164786258,
+   "absError": 1.2212453270876722e-15,
+   "tolerance": 1e-10,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "功效",
+   "metric": "power(d=0.5, n=30)",
+   "reference": 0.4778965207601646,
+   "actual": 0.47789652076951056,
+   "absError": 9.34596844359703e-12,
+   "tolerance": 0.005,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "功效",
+   "metric": "power(d=0.2, n=100)",
+   "reference": 0.29064587165908673,
+   "actual": 0.29064587166806005,
+   "absError": 8.973322085381596e-12,
+   "tolerance": 0.005,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "功效",
+   "metric": "power(d=0.8, n=15)",
+   "reference": 0.5617848517410414,
+   "actual": 0.5617848517508413,
+   "absError": 9.799827616063794e-12,
+   "tolerance": 0.005,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "功效",
+   "metric": "每组样本量需求(d=0.5, power=80%)",
+   "reference": 64,
+   "actual": 64,
+   "absError": 0,
+   "tolerance": 1,
+   "pass": "通过",
+   "note": "整数向上取整"
+  },
+  {
+   "case": "C01",
+   "metric": "n1",
+   "reference": 40,
+   "actual": 40,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C01",
+   "metric": "n2",
+   "reference": 40,
+   "actual": 40,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C01",
+   "metric": "mean1",
+   "reference": 47.55800000000001,
+   "actual": 47.558,
+   "absError": 7.105427357601002e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C01",
+   "metric": "mean2",
+   "reference": 59.162,
+   "actual": 59.162,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C01",
+   "metric": "sd1",
+   "reference": 6.895541182904225,
+   "actual": 6.895541182904225,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C01",
+   "metric": "sd2",
+   "reference": 9.648567902238268,
+   "actual": 9.648567902238268,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C01",
+   "metric": "skew1",
+   "reference": -0.18174915894711993,
+   "actual": -0.18174915894711696,
+   "absError": 2.9698465908722937e-15,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C01",
+   "metric": "Welch t",
+   "reference": 6.188396237771676,
+   "actual": 6.188396237771684,
+   "absError": 7.993605777301127e-15,
+   "tolerance": 1e-8,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C01",
+   "metric": "Welch df",
+   "reference": 70.59626388508944,
+   "actual": 70.59626388508944,
+   "absError": 0,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C01",
+   "metric": "Welch p",
+   "reference": 3.5385811820304425e-8,
+   "actual": 3.538581183626377e-8,
+   "absError": 1.5959344805912298e-17,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C01",
+   "metric": "mean diff",
+   "reference": 11.603999999999992,
+   "actual": 11.604000000000006,
+   "absError": 1.4210854715202004e-14,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C01",
+   "metric": "CI low",
+   "reference": 7.864741676705061,
+   "actual": 7.8647416767053215,
+   "absError": 2.602362769721367e-13,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C01",
+   "metric": "CI high",
+   "reference": 15.343258323294922,
+   "actual": 15.343258323294691,
+   "absError": 2.3092638912203256e-13,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C01",
+   "metric": "Cohen's d",
+   "reference": 1.3837674659361419,
+   "actual": 1.3837674659361436,
+   "absError": 1.7763568394002505e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C01",
+   "metric": "MWU p（渐近正态）",
+   "reference": 9.51714047003245e-8,
+   "actual": 9.517140453496609e-8,
+   "absError": 1.6535840723769495e-16,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": "同口径：含结校正+连续性校正"
+  },
+  {
+   "case": "C01",
+   "metric": "MWU U 统计量",
+   "reference": 245,
+   "actual": 245,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": "取较小 U"
+  },
+  {
+   "case": "C02",
+   "metric": "n1",
+   "reference": 50,
+   "actual": 50,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C02",
+   "metric": "n2",
+   "reference": 50,
+   "actual": 50,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C02",
+   "metric": "mean1",
+   "reference": 98.3742,
+   "actual": 98.37420000000002,
+   "absError": 1.4210854715202004e-14,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C02",
+   "metric": "mean2",
+   "reference": 102.4762,
+   "actual": 102.47619999999999,
+   "absError": 1.4210854715202004e-14,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C02",
+   "metric": "sd1",
+   "reference": 13.071487445612926,
+   "actual": 13.071487445612926,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C02",
+   "metric": "sd2",
+   "reference": 12.838328756707632,
+   "actual": 12.838328756707632,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C02",
+   "metric": "skew1",
+   "reference": 0.13400125320802575,
+   "actual": 0.13400125320802242,
+   "absError": 3.3306690738754696e-15,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C02",
+   "metric": "Welch t",
+   "reference": 1.5831196521470117,
+   "actual": 1.5831196521470121,
+   "absError": 4.440892098500626e-16,
+   "tolerance": 1e-8,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C02",
+   "metric": "Welch df",
+   "reference": 97.9682714922719,
+   "actual": 97.96827149227188,
+   "absError": 1.4210854715202004e-14,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C02",
+   "metric": "Welch p",
+   "reference": 0.11661722355948854,
+   "actual": 0.11661722355949777,
+   "absError": 9.228728892196614e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C02",
+   "metric": "mean diff",
+   "reference": 4.102000000000004,
+   "actual": 4.102000000000004,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C02",
+   "metric": "CI low",
+   "reference": -1.0399476967069408,
+   "actual": -1.0399476967072738,
+   "absError": 3.3306690738754696e-13,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C02",
+   "metric": "CI high",
+   "reference": 9.243947696706948,
+   "actual": 9.24394769670728,
+   "absError": 3.3217872896784684e-13,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C02",
+   "metric": "Cohen's d",
+   "reference": 0.31662393042940234,
+   "actual": 0.3166239304294024,
+   "absError": 5.551115123125783e-17,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C02",
+   "metric": "MWU p（渐近正态）",
+   "reference": 0.1001378072204438,
+   "actual": 0.10013780722044352,
+   "absError": 2.7755575615628914e-16,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": "同口径：含结校正+连续性校正"
+  },
+  {
+   "case": "C02",
+   "metric": "MWU U 统计量",
+   "reference": 1011,
+   "actual": 1011,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": "取较小 U"
+  },
+  {
+   "case": "C03",
+   "metric": "n1",
+   "reference": 25,
+   "actual": 25,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C03",
+   "metric": "n2",
+   "reference": 25,
+   "actual": 25,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C03",
+   "metric": "mean1",
+   "reference": 30.1092,
+   "actual": 30.109199999999998,
+   "absError": 3.552713678800501e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C03",
+   "metric": "mean2",
+   "reference": 31.078799999999998,
+   "actual": 31.0788,
+   "absError": 3.552713678800501e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C03",
+   "metric": "sd1",
+   "reference": 2.0632658578089247,
+   "actual": 2.0632658578089247,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C03",
+   "metric": "sd2",
+   "reference": 10.757082674529682,
+   "actual": 10.757082674529684,
+   "absError": 1.7763568394002505e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C03",
+   "metric": "skew1",
+   "reference": -0.21862941842690511,
+   "actual": -0.21862941842689987,
+   "absError": 5.245803791353865e-15,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C03",
+   "metric": "Welch t",
+   "reference": 0.442611663628648,
+   "actual": 0.4426116636286464,
+   "absError": 1.609823385706477e-15,
+   "tolerance": 1e-8,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C03",
+   "metric": "Welch df",
+   "reference": 25.76349896329477,
+   "actual": 25.76349896329477,
+   "absError": 0,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C03",
+   "metric": "Welch p",
+   "reference": 0.6617404974451473,
+   "actual": 0.6617404974451451,
+   "absError": 2.220446049250313e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C03",
+   "metric": "mean diff",
+   "reference": 0.9695999999999962,
+   "actual": 0.9695999999999927,
+   "absError": 3.552713678800501e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C03",
+   "metric": "CI low",
+   "reference": -3.5353245774983124,
+   "actual": -3.5353245774987743,
+   "absError": 4.618527782440651e-13,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C03",
+   "metric": "CI high",
+   "reference": 5.474524577498305,
+   "actual": 5.47452457749876,
+   "absError": 4.547473508864641e-13,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C03",
+   "metric": "Cohen's d",
+   "reference": 0.1251894835136305,
+   "actual": 0.12518948351363002,
+   "absError": 4.718447854656915e-16,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C03",
+   "metric": "MWU p（渐近正态）",
+   "reference": 0.4727730675930102,
+   "actual": 0.47277306759300997,
+   "absError": 2.220446049250313e-16,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": "同口径：含结校正+连续性校正"
+  },
+  {
+   "case": "C03",
+   "metric": "MWU U 统计量",
+   "reference": 275,
+   "actual": 275,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": "取较小 U"
+  },
+  {
+   "case": "C04",
+   "metric": "n1",
+   "reference": 45,
+   "actual": 45,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C04",
+   "metric": "n2",
+   "reference": 45,
+   "actual": 45,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C04",
+   "metric": "mean1",
+   "reference": 28.582000000000008,
+   "actual": 28.582,
+   "absError": 7.105427357601002e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C04",
+   "metric": "mean2",
+   "reference": 39.10333333333334,
+   "actual": 39.10333333333333,
+   "absError": 7.105427357601002e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C04",
+   "metric": "sd1",
+   "reference": 25.117592042232076,
+   "actual": 25.117592042232072,
+   "absError": 3.552713678800501e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C04",
+   "metric": "sd2",
+   "reference": 40.9192961816305,
+   "actual": 40.91929618163049,
+   "absError": 7.105427357601002e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C04",
+   "metric": "skew1",
+   "reference": 2.0040201941915514,
+   "actual": 2.0040201941915523,
+   "absError": 8.881784197001252e-16,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C04",
+   "metric": "Welch t",
+   "reference": 1.4699920485848543,
+   "actual": 1.4699920485848543,
+   "absError": 0,
+   "tolerance": 1e-8,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C04",
+   "metric": "Welch df",
+   "reference": 73.03536719507574,
+   "actual": 73.03536719507574,
+   "absError": 0,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C04",
+   "metric": "Welch p",
+   "reference": 0.14585883518047765,
+   "actual": 0.1458588351804786,
+   "absError": 9.43689570931383e-16,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C04",
+   "metric": "mean diff",
+   "reference": 10.521333333333331,
+   "actual": 10.521333333333331,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C04",
+   "metric": "CI low",
+   "reference": -3.743244524447718,
+   "actual": -3.7432445244470784,
+   "absError": 6.394884621840902e-13,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C04",
+   "metric": "CI high",
+   "reference": 24.78591119111438,
+   "actual": 24.78591119111374,
+   "absError": 6.394884621840902e-13,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C04",
+   "metric": "Cohen's d",
+   "reference": 0.3099015343910024,
+   "actual": 0.3099015343910024,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C04",
+   "metric": "MWU p（渐近正态）",
+   "reference": 0.24195808761359483,
+   "actual": 0.2419580876135945,
+   "absError": 3.3306690738754696e-16,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": "同口径：含结校正+连续性校正"
+  },
+  {
+   "case": "C04",
+   "metric": "MWU U 统计量",
+   "reference": 867,
+   "actual": 867,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": "取较小 U"
+  },
+  {
+   "case": "C05",
+   "metric": "n1",
+   "reference": 30,
+   "actual": 30,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C05",
+   "metric": "n2",
+   "reference": 30,
+   "actual": 30,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C05",
+   "metric": "mean1",
+   "reference": 2.2,
+   "actual": 2.2,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C05",
+   "metric": "mean2",
+   "reference": 4.2,
+   "actual": 4.2,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C05",
+   "metric": "sd1",
+   "reference": 1.3235271579877137,
+   "actual": 1.3235271579877137,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C05",
+   "metric": "sd2",
+   "reference": 1.5177115259040728,
+   "actual": 1.5177115259040732,
+   "absError": 4.440892098500626e-16,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C05",
+   "metric": "skew1",
+   "reference": 0.7152247371754226,
+   "actual": 0.7152247371754225,
+   "absError": 1.1102230246251565e-16,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C05",
+   "metric": "Welch t",
+   "reference": 5.439837932759934,
+   "actual": 5.439837932759934,
+   "absError": 0,
+   "tolerance": 1e-8,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C05",
+   "metric": "Welch df",
+   "reference": 56.94588577400155,
+   "actual": 56.94588577400154,
+   "absError": 1.4210854715202004e-14,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C05",
+   "metric": "Welch p",
+   "reference": 0.0000011677580655454169,
+   "actual": 0.0000011677580655788944,
+   "absError": 3.3477494932568526e-17,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C05",
+   "metric": "mean diff",
+   "reference": 2,
+   "actual": 2,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C05",
+   "metric": "CI low",
+   "reference": 1.2637623675080598,
+   "actual": 1.2637623675081278,
+   "absError": 6.794564910705958e-14,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C05",
+   "metric": "CI high",
+   "reference": 2.73623763249194,
+   "actual": 2.7362376324918722,
+   "absError": 6.794564910705958e-14,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C05",
+   "metric": "Cohen's d",
+   "reference": 1.4045601146431073,
+   "actual": 1.4045601146431073,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C05",
+   "metric": "MWU p（渐近正态）",
+   "reference": 0.000007068392295419769,
+   "actual": 0.000007068392295472847,
+   "absError": 5.3078472606743476e-17,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": "同口径：含结校正+连续性校正"
+  },
+  {
+   "case": "C05",
+   "metric": "MWU U 统计量",
+   "reference": 150.5,
+   "actual": 150.5,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": "取较小 U"
+  },
+  {
+   "case": "C06",
+   "metric": "χ²(Yates)",
+   "reference": 6.93945623725427,
+   "actual": 6.93945623725427,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C06",
+   "metric": "χ² p",
+   "reference": 0.008431474063350092,
+   "actual": 0.008431474063350097,
+   "absError": 5.204170427930421e-18,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C06",
+   "metric": "χ² df",
+   "reference": 1,
+   "actual": 1,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C06",
+   "metric": "χ²(未校正)",
+   "reference": 7.282094469075868,
+   "actual": 7.282094469075868,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C06",
+   "metric": "最小期望频数",
+   "reference": 141,
+   "actual": 141,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C06",
+   "metric": "Cramér's V",
+   "reference": 0.06034109076357448,
+   "actual": 0.06034109076357448,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C06",
+   "metric": "Fisher p",
+   "reference": 0.00834616044109669,
+   "actual": 0.008346160441091148,
+   "absError": 5.542441505745899e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C06",
+   "metric": "率差 p2-p1",
+   "reference": 0.04200000000000001,
+   "actual": 0.04200000000000001,
+   "absError": 0,
+   "tolerance": 1e-12,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C07",
+   "metric": "χ²(Yates)",
+   "reference": 0.2629206730769231,
+   "actual": 0.2629206730769231,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C07",
+   "metric": "χ² p",
+   "reference": 0.6081206762827127,
+   "actual": 0.6081206762827126,
+   "absError": 1.1102230246251565e-16,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C07",
+   "metric": "χ² df",
+   "reference": 1,
+   "actual": 1,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C07",
+   "metric": "χ²(未校正)",
+   "reference": 0.3434065934065934,
+   "actual": 0.3434065934065934,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C07",
+   "metric": "最小期望频数",
+   "reference": 104,
+   "actual": 104,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C07",
+   "metric": "Cramér's V",
+   "reference": 0.013103560459023979,
+   "actual": 0.013103560459023979,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C07",
+   "metric": "Fisher p",
+   "reference": 0.608206798563325,
+   "actual": 0.6082067985639306,
+   "absError": 6.055156376305604e-13,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C07",
+   "metric": "率差 p2-p1",
+   "reference": 0.007999999999999993,
+   "actual": 0.007999999999999993,
+   "absError": 0,
+   "tolerance": 1e-12,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C08",
+   "metric": "χ²(Yates)",
+   "reference": 5.322644054178146,
+   "actual": 5.322644054178146,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C08",
+   "metric": "χ² p",
+   "reference": 0.02105004749183666,
+   "actual": 0.021050047491836588,
+   "absError": 7.28583859910259e-17,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C08",
+   "metric": "χ² df",
+   "reference": 1,
+   "actual": 1,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C08",
+   "metric": "χ²(未校正)",
+   "reference": 7.425103305785125,
+   "actual": 7.425103305785125,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C08",
+   "metric": "最小期望频数",
+   "reference": 5.260869565217392,
+   "actual": 5.260869565217392,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C08",
+   "metric": "Cramér's V",
+   "reference": 0.5681818181818182,
+   "actual": 0.5681818181818182,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C08",
+   "metric": "Fisher p",
+   "reference": 0.01227813779974232,
+   "actual": 0.012278137799742218,
+   "absError": 1.0234868508263162e-16,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C08",
+   "metric": "率差 p2-p1",
+   "reference": 0.5681818181818182,
+   "actual": 0.5681818181818182,
+   "absError": 0,
+   "tolerance": 1e-12,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "n1",
+   "reference": 6,
+   "actual": 6,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "n2",
+   "reference": 8,
+   "actual": 8,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "mean1",
+   "reference": 17.26,
+   "actual": 17.26,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "mean2",
+   "reference": 28.56875,
+   "actual": 28.56875,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "sd1",
+   "reference": 2.860929918750196,
+   "actual": 2.860929918750196,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "sd2",
+   "reference": 3.653336782019575,
+   "actual": 3.653336782019575,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "skew1",
+   "reference": -0.4057793335535054,
+   "actual": -0.40577933355350554,
+   "absError": 1.6653345369377348e-16,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "Welch t",
+   "reference": 6.494015733800597,
+   "actual": 6.494015733800597,
+   "absError": 0,
+   "tolerance": 1e-8,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "Welch df",
+   "reference": 11.945904418085558,
+   "actual": 11.945904418085558,
+   "absError": 0,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "Welch p",
+   "reference": 0.000030265439743040158,
+   "actual": 0.000030265439743049072,
+   "absError": 8.914174736904257e-18,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "mean diff",
+   "reference": 11.30875,
+   "actual": 11.30875,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "CI low",
+   "reference": 7.512635040667796,
+   "actual": 7.512635040668202,
+   "absError": 4.0589753780295723e-13,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "CI high",
+   "reference": 15.104864959332204,
+   "actual": 15.104864959331799,
+   "absError": 4.050093593832571e-13,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "Cohen's d",
+   "reference": 3.37973031537234,
+   "actual": 3.37973031537234,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C09",
+   "metric": "MWU p（精确分布）",
+   "reference": 0.000666000666000666,
+   "actual": 0.0006660006660006676,
+   "absError": 1.6263032587282567e-18,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": "同口径：精确分布"
+  },
+  {
+   "case": "C09",
+   "metric": "MWU p（渐近正态）",
+   "reference": 0.0024146489137588465,
+   "actual": 0.0024146489137588656,
+   "absError": 1.9081958235744878e-17,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": "同口径：含结校正+连续性校正"
+  },
+  {
+   "case": "C09",
+   "metric": "MWU U 统计量",
+   "reference": 0,
+   "actual": 0,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": "取较小 U"
+  },
+  {
+   "case": "C10",
+   "metric": "n1",
+   "reference": 4000,
+   "actual": 4000,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C10",
+   "metric": "n2",
+   "reference": 4000,
+   "actual": 4000,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C10",
+   "metric": "mean1",
+   "reference": 200.1505475,
+   "actual": 200.15054749999933,
+   "absError": 6.536993168992922e-13,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C10",
+   "metric": "mean2",
+   "reference": 201.2942625,
+   "actual": 201.29426249999972,
+   "absError": 2.8421709430404007e-13,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C10",
+   "metric": "sd1",
+   "reference": 19.534873057985088,
+   "actual": 19.53487305798509,
+   "absError": 3.552713678800501e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C10",
+   "metric": "sd2",
+   "reference": 19.785080146544647,
+   "actual": 19.78508014654466,
+   "absError": 1.4210854715202004e-14,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C10",
+   "metric": "skew1",
+   "reference": 0.033221346424667945,
+   "actual": 0.03322134642476997,
+   "absError": 1.0202255706914798e-13,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C10",
+   "metric": "Welch t",
+   "reference": 2.601603005031269,
+   "actual": 2.601603005031654,
+   "absError": 3.850253449400043e-13,
+   "tolerance": 1e-8,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C10",
+   "metric": "Welch df",
+   "reference": 7996.704882642913,
+   "actual": 7996.704882642908,
+   "absError": 4.547473508864641e-12,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C10",
+   "metric": "Welch p",
+   "reference": 0.009296018875768098,
+   "actual": 0.009296018875777357,
+   "absError": 9.25821919128822e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C10",
+   "metric": "mean diff",
+   "reference": 1.1437150000000145,
+   "actual": 1.143715000000185,
+   "absError": 1.7053025658242404e-13,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C10",
+   "metric": "CI low",
+   "reference": 0.2819464885272108,
+   "actual": 0.28194648852702786,
+   "absError": 1.829647544582258e-13,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C10",
+   "metric": "CI high",
+   "reference": 2.0054835114728182,
+   "actual": 2.0054835114733423,
+   "absError": 5.240252676230739e-13,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C10",
+   "metric": "Cohen's d",
+   "reference": 0.05817361169717646,
+   "actual": 0.05817361169718506,
+   "absError": 8.597289546941056e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C10",
+   "metric": "MWU p（渐近正态）",
+   "reference": 0.009785947695761908,
+   "actual": 0.009785947695761799,
+   "absError": 1.0928757898653885e-16,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": "同口径：含结校正+连续性校正"
+  },
+  {
+   "case": "C10",
+   "metric": "MWU U 统计量",
+   "reference": 7733180.5,
+   "actual": 7733180.5,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": "取较小 U"
+  },
+  {
+   "case": "C11",
+   "metric": "n1",
+   "reference": 9,
+   "actual": 9,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C11",
+   "metric": "n2",
+   "reference": 9,
+   "actual": 9,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C11",
+   "metric": "mean1",
+   "reference": 14.055555555555554,
+   "actual": 14.055555555555554,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C11",
+   "metric": "mean2",
+   "reference": 16.27777777777778,
+   "actual": 16.27777777777778,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C11",
+   "metric": "sd1",
+   "reference": 1.044163673845139,
+   "actual": 1.044163673845139,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C11",
+   "metric": "sd2",
+   "reference": 0.6942221866552843,
+   "actual": 0.6942221866552843,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C11",
+   "metric": "skew1",
+   "reference": -0.0780576291949052,
+   "actual": -0.0780576291949051,
+   "absError": 1.1102230246251565e-16,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C11",
+   "metric": "Welch t",
+   "reference": 5.316817773513513,
+   "actual": 5.316817773513509,
+   "absError": 4.440892098500626e-15,
+   "tolerance": 1e-8,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C11",
+   "metric": "Welch df",
+   "reference": 13.916533855347433,
+   "actual": 13.916533855347433,
+   "absError": 0,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C11",
+   "metric": "Welch p",
+   "reference": 0.0001110161488449388,
+   "actual": 0.00011101614884490019,
+   "absError": 3.8611149867640027e-17,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C11",
+   "metric": "mean diff",
+   "reference": 2.222222222222225,
+   "actual": 2.222222222222223,
+   "absError": 1.7763568394002505e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C11",
+   "metric": "CI low",
+   "reference": 1.3252804691364557,
+   "actual": 1.3252804691365352,
+   "absError": 7.949196856316121e-14,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C11",
+   "metric": "CI high",
+   "reference": 3.1191639753079943,
+   "actual": 3.1191639753079112,
+   "absError": 8.304468224196171e-14,
+   "tolerance": 1e-7,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C11",
+   "metric": "Cohen's d",
+   "reference": 2.5063719346563778,
+   "actual": 2.5063719346563755,
+   "absError": 2.220446049250313e-15,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C11",
+   "metric": "MWU p（精确分布）",
+   "reference": 0.00016454134101192923,
+   "actual": 0.00016454134101193097,
+   "absError": 1.734723475976807e-18,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": "同口径：精确分布"
+  },
+  {
+   "case": "C11",
+   "metric": "MWU p（渐近正态）",
+   "reference": 0.0007922682038502908,
+   "actual": 0.0007922682038503659,
+   "absError": 7.513521055324546e-17,
+   "tolerance": 0.000001,
+   "pass": "通过",
+   "note": "同口径：含结校正+连续性校正"
+  },
+  {
+   "case": "C11",
+   "metric": "MWU U 统计量",
+   "reference": 2,
+   "actual": 2,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": "取较小 U"
+  },
+  {
+   "case": "C12",
+   "metric": "n1",
+   "reference": 6,
+   "actual": 6,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C12",
+   "metric": "n2",
+   "reference": 6,
+   "actual": 6,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C12",
+   "metric": "mean1",
+   "reference": 5,
+   "actual": 5,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C12",
+   "metric": "mean2",
+   "reference": 5,
+   "actual": 5,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C12",
+   "metric": "sd1",
+   "reference": 0,
+   "actual": 0,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C12",
+   "metric": "sd2",
+   "reference": 0,
+   "actual": 0,
+   "absError": 0,
+   "tolerance": 1e-9,
+   "pass": "通过",
+   "note": ""
+  },
+  {
+   "case": "C12",
+   "metric": "零方差边界应拒绝计算",
+   "reference": 1,
+   "actual": 1,
+   "absError": 0,
+   "tolerance": 0,
+   "pass": "通过",
+   "note": ""
+  }
+ ]
+}

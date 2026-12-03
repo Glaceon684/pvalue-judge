@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>p 值判官 · A/B 测试智能分析与可信度评审系统</title>
+<meta name="description" content="「p 值判官」是一个纯前端、零成本的 A/B 测试分析工具：自动识别数据类型、推荐统计检验、计算 p 值与效应量，并用统计知识规则推理引擎评审实验结论能不能信。">
+<meta name="author" content="浙江工商大学《人工智能基础与应用》课程大作业">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ 顶部导航 ============ -->
+<header class="nav" id="topNav">
+  <div class="nav-inner">
+    <a class="brand" href="#hero" aria-label="回到顶部">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#12325C"/>
+          <path d="M11 23V9h4.2c2.9 0 4.8 1.6 4.8 4.2s-1.9 4.3-4.9 4.3h-1.7V23H11z" fill="#fff"/>
+          <circle cx="22" cy="22" r="4.4" fill="#2F7DF6"/>
+          <path d="M19.9 22.1l1.5 1.5 2.9-3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>p 值判官</strong>
+        <em>P-Value Judge</em>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#workspace">数据与设置</a>
+      <a href="#resultArea">统计结果</a>
+      <a href="#reviewArea">智能评审</a>
+      <a href="#ruleSection">推理依据</a>
+      <a href="#reportSection">报告导出</a>
+      <a href="#helpSection">统计知识</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="#workspace">开始分析</a>
+  </div>
+</header>
+
+<!-- ============ 首屏 ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-lines"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="pill">
+        <span class="dot"></span>
+        纯前端运行 · 数据不出浏览器 · 零成本
+      </span>
+      <h1>不只看 p 值，<br>更要判断结论<span class="hl">能不能信</span>。</h1>
+      <p class="hero-lead">
+        粘贴两组实验数据或上传 CSV，「p 值判官」会自动识别数据类型、推荐统计检验方法，
+        计算 p 值、效应量、置信区间与统计功效，再用一套可解释的统计知识规则，
+        用大白话告诉你：这个 A/B 测试结论到底能不能信、值不值得落地。
+      </p>
+      <div class="hero-actions">
+        <a href="#workspace" class="btn btn-primary btn-lg">开始分析</a>
+        <button class="btn btn-ghost btn-lg" id="heroDemoBtn" type="button">加载示例案例</button>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>41</dt><dd>条统计知识规则</dd></div>
+        <div><dt>4</dt><dd>种统计检验方法</dd></div>
+        <div><dt>0</dt><dd>元使用成本</dd></div>
+        <div><dt>100%</dt><dd>本地计算</dd></div>
+      </dl>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="mini-head">
+        <span class="mini-dot red"></span><span class="mini-dot amber"></span><span class="mini-dot green"></span>
+        <span class="mini-title">评审结论</span>
+      </div>
+      <div class="mini-verdict">
+        <span class="verdict-dot warn"></span>
+        存在统计差异，但实际价值有限
+      </div>
+      <div class="mini-rows">
+        <div class="mini-row"><span>p 值</span><b>0.0074</b><i class="tag ok">显著</i></div>
+        <div class="mini-row"><span>Hedges' g</span><b>0.098</b><i class="tag bad">效应很小</i></div>
+        <div class="mini-row"><span>差异</span><b>0.95 分</b><i class="tag bad">低于阈值 3</i></div>
+        <div class="mini-row"><span>置信区间</span><b>[0.26, 1.65]</b><i class="tag bad">未达价值门槛</i></div>
+      </div>
+      <div class="mini-note">
+        p &lt; 0.05 只说明"有信号"，<br>不说明"值得上线"。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 工作区 ============ -->
+<main class="workspace" id="workspace">
+  <div class="ws-grid">
+
+    <!-- 左栏：输入 + 设置 -->
+    <div class="ws-side">
+
+      <!-- 数据输入 -->
+      <section class="card" id="inputCard">
+        <div class="card-head">
+          <span class="step">01</span>
+          <h2>数据输入</h2>
+          <span class="card-hint">支持连续值、0/1 二元结果、汇总计数</span>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="数据输入方式">
+          <button class="tab is-active" data-tab="manual" role="tab" aria-selected="true" type="button">手动输入</button>
+          <button class="tab" data-tab="csv" role="tab" aria-selected="false" type="button">CSV 上传</button>
+          <button class="tab" data-tab="sample" role="tab" aria-selected="false" type="button">示例数据</button>
+        </div>
+
+        <!-- 手动 -->
+        <div class="pane is-active" id="pane-manual" role="tabpanel">
+          <div class="field-row">
+            <label class="switch">
+              <input type="checkbox" id="manualCounts">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span class="switch-label">以"转化数 / 样本量"汇总形式输入</span>
+            </label>
+          </div>
+
+          <div id="manualRaw">
+            <div class="field">
+              <label for="inputA">A 组（对照组）数据</label>
+              <textarea id="inputA" spellcheck="false" placeholder="每行一个数值，或用逗号、空格、制表符分隔，例如：&#10;12.4, 13.1, 11.8, 12.9"></textarea>
+              <div class="field-foot"><span id="hintA">自动识别分隔符</span><span id="countA">0 个数值</span></div>
+            </div>
+            <div class="field">
+              <label for="inputB">B 组（实验组）数据</label>
+              <textarea id="inputB" spellcheck="false" placeholder="支持直接粘贴 Excel 一列数据"></textarea>
+              <div class="field-foot"><span id="hintB">自动识别分隔符</span><span id="countB">0 个数值</span></div>
+            </div>
+          </div>
+
+          <div id="manualCountsBox" class="hidden">
+            <div class="counts-grid">
+              <div class="field">
+                <label>A 组转化数</label>
+                <input type="number" id="cntAx" min="0" step="1" placeholder="120">
+              </div>
+              <div class="field">
+                <label>A 组样本量</label>
+                <input type="number" id="cntAn" min="1" step="1" placeholder="1000">
+              </div>
+              <div class="field">
+                <label>B 组转化数</label>
+                <input type="number" id="cntBx" min="0" step="1" placeholder="162">
+              </div>
+              <div class="field">
+                <label>B 组样本量</label>
+                <input type="number" id="cntBn" min="1" step="1" placeholder="1000">
+              </div>
+            </div>
+            <p class="muted small">适用于转化率、点击率等二元结果；也可直接粘贴"120/1000"形式的汇总数据。</p>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnAnalyze" type="button">开始分析</button>
+            <button class="btn btn-ghost" id="btnClear" type="button">清空</button>
+          </div>
+        </div>
+
+        <!-- CSV -->
+        <div class="pane" id="pane-csv" role="tabpanel">
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="上传 CSV 文件">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 15v3.5A1.5 1.5 0 005.5 20h13a1.5 1.5 0 001.5-1.5V15" stroke-linecap="round"/>
+            </svg>
+            <p><strong>点击选择</strong> 或把 CSV 文件拖到这里</p>
+            <small>支持 UTF-8 / 带 BOM 的 CSV，自动识别逗号、制表符、分号</small>
+            <input type="file" id="fileInput" accept=".csv,.txt,text/csv" hidden>
+          </div>
+          <div id="csvConfig" class="hidden">
+            <div class="field">
+              <label for="csvFormat">数据格式</label>
+              <select id="csvFormat">
+                <option value="long">长格式：每行一个样本（组别列 + 指标列）</option>
+                <option value="wide">宽格式：两列并列（A 组一列、B 组一列）</option>
+                <option value="counts">汇总计数：组别 + 转化数 + 样本量</option>
+              </select>
+            </div>
+            <div class="field-row two" id="csvLongFields">
+              <div class="field">
+                <label for="csvGroupCol">分组列</label>
+                <select id="csvGroupCol"></select>
+              </div>
+              <div class="field">
+                <label for="csvMetricCol">指标列</label>
+                <select id="csvMetricCol"></select>
+              </div>
+            </div>
+            <div class="field-row two hidden" id="csvWideFields">
+              <div class="field">
+                <label for="csvColA">A 组列</label>
+                <select id="csvColA"></select>
+              </div>
+              <div class="field">
+                <label for="csvColB">B 组列</label>
+                <select id="csvColB"></select>
+              </div>
+            </div>
+            <div class="hidden" id="csvCountsFields">
+              <div class="field-row two">
+                <div class="field"><label for="csvCountsX">转化数列</label><select id="csvCountsX"></select></div>
+                <div class="field"><label for="csvCountsN">样本量列</label><select id="csvCountsN"></select></div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btnLoadCsv" type="button">载入并分析</button>
+              <button class="btn btn-ghost" id="btnResetCsv" type="button">重新选择</button>
+            </div>
+          </div>
+          <div id="csvPreview" class="hidden"></div>
+        </div>
+
+        <!-- 示例 -->
+        <div class="pane" id="pane-sample" role="tabpanel">
+          <div class="sample-list" id="sampleList"></div>
+          <button class="btn btn-ghost btn-block" id="btnDownloadSample" type="button">
+            下载示例 CSV 文件
+          </button>
+        </div>
+
+        <div class="alert hidden" id="inputAlert" role="alert"></div>
+      </section>
+
+      <!-- 分析设置 -->
+      <section class="card" id="configCard">
+        <div class="card-head">
+          <span class="step">02</span>
+          <h2>分析设置</h2>
+        </div>
+
+        <div class="field">
+          <label for="selMethod">统计检验方法</label>
+          <select id="selMethod">
+            <option value="auto">自动推荐（依据数据类型与分布形态）</option>
+            <option value="welch">Welch 独立双样本 t 检验</option>
+            <option value="mwu">Mann-Whitney U 检验</option>
+            <option value="chi2">Pearson 卡方独立性检验</option>
+            <option value="fisher">Fisher 精确检验</option>
+          </select>
+          <p class="hint" id="methodHint">系统会根据数据类型、样本量与分布形态给出推荐及理由。</p>
+        </div>
+
+        <div class="field-row two">
+          <div class="field">
+            <label for="inpAlpha">显著性水平 α</label>
+            <select id="inpAlpha">
+              <option value="0.001">0.001（极严格）</option>
+              <option value="0.01">0.01（严格）</option>
+              <option value="0.05" selected>0.05（常用）</option>
+              <option value="0.10">0.10（宽松）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inpConf">置信水平</label>
+            <select id="inpConf">
+              <option value="0.90">90%</option>
+              <option value="0.95" selected>95%</option>
+              <option value="0.99">99%</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inpMME">最小有意义效应（MME）</label>
+          <div class="input-with-unit">
+            <input type="number" id="inpMME" step="any" min="0" placeholder="留空则自动建议">
+            <span class="unit" id="mmeUnit">单位同指标</span>
+          </div>
+          <p class="hint" id="mmeHint">达到多大差异才值得落地？低于此幅度的差异即使显著，也不建议上线。</p>
+        </div>
+
+        <div class="field-row two">
+          <div class="field">
+            <label for="inpPower">目标功效</label>
+            <select id="inpPower">
+              <option value="0.7">70%</option>
+              <option value="0.8" selected>80%（常用）</option>
+              <option value="0.9">90%</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inpMMEType">效应阈值口径</label>
+            <select id="inpMMEType">
+              <option value="absolute" selected>绝对值</option>
+              <option value="relative">相对基线百分比</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btnReanalyze" type="button">重新分析</button>
+      </section>
+
+      <!-- 实验设计核查 -->
+      <section class="card" id="designCard">
+        <div class="card-head">
+          <span class="step">03</span>
+          <h2>实验设计核查</h2>
+          <span class="card-hint">可选</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="designProvided">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span class="switch-label">填写实验设计信息（可识别多重比较、提前停止等风险）</span>
+        </label>
+        <div id="designFields" class="design-fields hidden">
+          <div class="field">
+            <label for="dRandom">两组是否随机分配？</label>
+            <select id="dRandom">
+              <option value="unknown">不确定 / 未记录</option>
+              <option value="yes">是，按用户 ID 随机分流</option>
+              <option value="no">否，按渠道/时间/人群切分</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dMulti">是否同时比较了多个指标或多个分组？</label>
+            <select id="dMulti">
+              <option value="no">否，只检验一个主要指标</option>
+              <option value="yes_uncorrected">是，且未做多重比较校正</option>
+              <option value="yes_corrected">是，已做校正（Bonferroni 等）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dPeek">是否中途多次查看结果并按显著性停止？</label>
+            <select id="dPeek">
+              <option value="no">否，固定样本量与周期</option>
+              <option value="yes">是，看到显著就停止了</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dDuration">实验周期是否覆盖一个完整业务周期？</label>
+            <select id="dDuration">
+              <option value="adequate">是</option>
+              <option value="short">否，时间偏短</option>
+              <option value="unknown">不确定</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dSelection">样本是否可能不代表目标人群？</label>
+            <select id="dSelection">
+              <option value="no">否，样本来自目标人群</option>
+              <option value="yes">是，存在自选择或渠道偏差</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dCausal">是否希望得出因果结论？</label>
+            <select id="dCausal">
+              <option value="no">否，只关心关联与差异</option>
+              <option value="yes">是，需要说明"改动导致了变化"</option>
+            </select>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 右栏：结果 -->
+    <div class="ws-main">
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-art" aria-hidden="true">
+          <svg viewBox="0 0 120 90" width="150" height="112">
+            <rect x="8" y="52" width="14" height="30" rx="3" fill="#C9D6E8"/>
+            <rect x="30" y="36" width="14" height="46" rx="3" fill="#9DB4D2"/>
+            <rect x="52" y="44" width="14" height="38" rx="3" fill="#C9D6E8"/>
+            <rect x="74" y="22" width="14" height="60" rx="3" fill="#2F7DF6"/>
+            <rect x="96" y="40" width="14" height="42" rx="3" fill="#9DB4D2"/>
+            <path d="M14 44l22-14 22 8 22-20 22 6" stroke="#12325C" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="80" cy="18" r="3.5" fill="#12325C"/>
+          </svg>
+        </div>
+        <h3>还没有分析结果</h3>
+        <p>在左侧粘贴两组数据、上传 CSV，或点选一个示例案例，就能得到完整的统计分析与可信度评审。</p>
+        <div class="empty-actions">
+          <button class="btn btn-primary" id="emptyDemoBtn" type="button">载入示例：大样本微小效应</button>
+        </div>
+      </div>
+
+      <div id="resultArea" class="hidden">
+
+        <!-- 方法卡 -->
+        <section class="card method-card" id="methodCard"></section>
+
+        <!-- 指标卡 -->
+        <section class="card" id="metricsCard">
+          <div class="card-head">
+            <span class="step">04</span>
+            <h2>核心统计结果</h2>
+            <span class="card-hint" id="metricsHint"></span>
+          </div>
+          <div class="metric-grid" id="metricGrid"></div>
+          <div class="table-wrap">
+            <table class="data-table" id="metricTable">
+              <caption>计算明细（全部数值由本项目算法实时计算）</caption>
+              <thead><tr><th>指标</th><th>数值</th><th>说明</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="notice" id="calcNotes"></div>
+        </section>
+
+        <!-- 图表 -->
+        <section class="card" id="chartSection">
+          <div class="card-head">
+            <span class="step">05</span>
+            <h2>数据可视化</h2>
+            <span class="card-hint">图表随数据类型自动切换，不适用者自动隐藏</span>
+          </div>
+          <div class="chart-grid" id="chartGrid">
+            <figure class="chart-box" id="boxHist"><figcaption>两组数据分布直方图</figcaption><div class="chart-canvas" data-chart="hist"></div></figure>
+            <figure class="chart-box" id="boxBox"><figcaption>箱线图（含四分位与离群值）</figcaption><div class="chart-canvas" data-chart="box"></div></figure>
+            <figure class="chart-box" id="boxCI"><figcaption>均值 / 转化率及置信区间</figcaption><div class="chart-canvas" data-chart="ci"></div></figure>
+            <figure class="chart-box" id="boxForest"><figcaption>差异及其置信区间（与最小有意义效应对比）</figcaption><div class="chart-canvas" data-chart="forest"></div></figure>
+            <figure class="chart-box" id="boxPower"><figcaption>样本量与预期统计功效</figcaption><div class="chart-canvas" data-chart="power"></div></figure>
+            <figure class="chart-box" id="boxBar"><figcaption>两组结果对比</figcaption><div class="chart-canvas" data-chart="bar"></div></figure>
+          </div>
+        </section>
+
+        <!-- 智能评审 -->
+        <section class="review" id="reviewArea">
+          <div class="review-head">
+            <div>
+              <span class="step light">06</span>
+              <h2>智能可信度评审</h2>
+            </div>
+            <p class="review-sub">基于 41 条统计知识规则的推理结果 · 非大语言模型生成</p>
+          </div>
+          <div class="verdict-banner" id="verdictBanner"></div>
+          <div class="review-grid" id="reviewGrid"></div>
+        </section>
+
+        <!-- 推理依据 -->
+        <section class="card" id="ruleSection">
+          <div class="card-head">
+            <span class="step">07</span>
+            <h2>推理依据</h2>
+            <span class="card-hint" id="ruleHint"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table rules-table" id="ruleTable">
+              <thead>
+                <tr><th>优先级</th><th>规则</th><th>类别</th><th>判断依据</th><th>级别</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="conflictBox"></div>
+          <details class="rule-detail" id="ruleDetailBox">
+            <summary>展开查看每条规则的完整解释与行动建议</summary>
+            <div id="ruleDetailList"></div>
+          </details>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ 报告导出 ============ -->
+<section class="section" id="reportSection">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">Report</span>
+      <h2>分析报告导出</h2>
+      <p>报告包含实验信息、数据概况、方法依据、核心指标、评审结论、规则依据与行动建议，可复制、下载或打印为 PDF。</p>
+    </div>
+    <div class="report-toolbar">
+      <button class="btn btn-primary" id="btnCopyReport" type="button">复制报告</button>
+      <button class="btn btn-ghost" id="btnDownloadMd" type="button">下载 Markdown</button>
+      <button class="btn btn-ghost" id="btnDownloadTxt" type="button">下载纯文本</button>
+      <button class="btn btn-ghost" id="btnPrint" type="button">打印 / 存为 PDF</button>
+    </div>
+    <div class="report-preview" id="reportPreview">
+      <p class="muted">完成一次分析后，这里会显示可导出的完整报告。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 帮助 ============ -->
+<section class="section alt" id="helpSection">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">Knowledge</span>
+      <h2>统计知识小抄</h2>
+      <p>用大白话解释 10 个关键词。看完这些，你就能看懂上面的每一行结论。</p>
+    </div>
+    <div class="help-grid" id="helpGrid"></div>
+    <div class="help-foot">
+      <div class="help-note">
+        <strong>一句话原则</strong>
+        <p>p 值回答"有没有信号"，效应量与置信区间回答"信号有多大、有多准"，统计功效回答"这次实验有没有能力发现它"。四者缺一，结论就不可靠。</p>
+      </div>
+      <div class="help-note">
+        <strong>本系统不做什么</strong>
+        <p>不调用任何大语言模型，不把统计结论包装成"AI 判断"；不自动删除离群值；不对未提供的实验信息作确定性判断；不给出没有统计学依据的可信度评分。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <strong>p 值判官 · P-Value Judge</strong>
+      <p>浙江工商大学《人工智能基础与应用》课程大作业 · 纯前端零成本实现</p>
+    </div>
+    <div class="footer-links">
+      <a href="docs/使用说明.md">使用说明</a>
+      <a href="docs/设计文档.md">设计文档</a>
+      <a href="README.md">README</a>
+      <a href="#hero">回到顶部</a>
+    </div>
+  </div>
+</footer>
+
+<div class="tooltip" id="chartTooltip" role="tooltip" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/statistics.js"></script>
+<script src="js/data-processing.js"></script>
+<script src="js/examples-data.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/reasoning.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/report.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif">
+  <defs>
+    <style>
+      .card{fill:#FFFFFF;stroke:#D7DEE8;stroke-width:1.2}
+      .num{font-size:11px;font-weight:700;fill:#FFFFFF}
+      .ct{font-size:14px;font-weight:700;fill:#16233A}
+      .ci{font-size:11.5px;fill:#5A6B85}
+      .hd{font-size:12px;fill:#6B7C95}
+    </style>
+  </defs>
+  <rect width="960" height="700" fill="#FFFFFF"/>
+
+  <!-- 顶部标题带 -->
+  <rect x="40" y="22" width="880" height="62" rx="10" fill="#F1F5FB" stroke="#BFD0E6" stroke-width="1.2"/>
+  <text x="60" y="48" font-size="17" font-weight="700" fill="#123A6E">p 值判官 · 功能模块</text>
+  <text class="hd" x="60" y="68">九个模块串成一条链路：输入 → 体检 → 推荐 → 计算 → 推理 → 评审 → 可视化 → 导出 → 学习</text>
+  <text class="hd" x="920" y="52" text-anchor="end">纯前端 · 零依赖 · 零成本</text>
+
+  <!-- 第一行 -->
+  <g>
+    <rect class="card" x="40" y="104" width="278" height="150" rx="8"/>
+    <circle cx="64" cy="128" r="11" fill="#1B5FBF"/><text class="num" x="64" y="132" text-anchor="middle">1</text>
+    <text class="ct" x="84" y="133">数据输入</text>
+    <text class="ci" x="60" y="158">· 手动粘贴两组数值（多分隔符）</text>
+    <text class="ci" x="60" y="178">· 汇总计数（转化数 / 样本量）</text>
+    <text class="ci" x="60" y="198">· CSV 上传 / 拖拽，自动识别表头</text>
+    <text class="ci" x="60" y="218">· 8 组内置示例，覆盖五级结论</text>
+    <text class="ci" x="60" y="238" fill="#8A99AF">长表 / 宽表两种布局</text>
+  </g>
+  <g>
+    <rect class="card" x="341" y="104" width="278" height="150" rx="8"/>
+    <circle cx="365" cy="128" r="11" fill="#1B5FBF"/><text class="num" x="365" y="132" text-anchor="middle">2</text>
+    <text class="ct" x="385" y="133">预处理与质量检测</text>
+    <text class="ci" x="361" y="158">· 缺失值 / 非法值 / 重复值计数</text>
+    <text class="ci" x="361" y="178">· 1.5×IQR 离群值与单值堆积</text>
+    <text class="ci" x="361" y="198">· 偏度、峰度、Jarque–Bera</text>
+    <text class="ci" x="361" y="218">· 样本量、组间不平衡比</text>
+    <text class="ci" x="361" y="238" fill="#8A99AF">只标记、不删除，理由写进评审</text>
+  </g>
+  <g>
+    <rect class="card" x="642" y="104" width="278" height="150" rx="8"/>
+    <circle cx="666" cy="128" r="11" fill="#1B5FBF"/><text class="num" x="666" y="132" text-anchor="middle">3</text>
+    <text class="ct" x="686" y="133">统计检验推荐</text>
+    <text class="ci" x="662" y="158">· Welch t（不假设方差齐性）</text>
+    <text class="ci" x="662" y="178">· Mann-Whitney U（结校正）</text>
+    <text class="ci" x="662" y="198">· Pearson χ²（2×2 加 Yates）</text>
+    <text class="ci" x="662" y="218">· Fisher 精确（期望频数 &lt; 5）</text>
+    <text class="ci" x="662" y="238" fill="#8A99AF">附理由、假设、局限、替代方案</text>
+  </g>
+
+  <!-- 第二行 -->
+  <g>
+    <rect class="card" x="40" y="274" width="278" height="150" rx="8"/>
+    <circle cx="64" cy="298" r="11" fill="#1B5FBF"/><text class="num" x="64" y="302" text-anchor="middle">4</text>
+    <text class="ct" x="84" y="303">指标计算</text>
+    <text class="ci" x="60" y="328">· p 值、统计量、自由度</text>
+    <text class="ci" x="60" y="348">· 效应量：g / d / r / Cramér's V</text>
+    <text class="ci" x="60" y="368">· 置信区间：t / HL / Newcombe / Wilson</text>
+    <text class="ci" x="60" y="388">· 功效、所需样本量、功效曲线</text>
+    <text class="ci" x="60" y="408" fill="#8A99AF">MME 与区间的三种关系判定</text>
+  </g>
+  <g>
+    <rect class="card" x="341" y="274" width="278" height="150" rx="8" fill="#F7FBFF" stroke="#9CC0EA"/>
+    <circle cx="365" cy="298" r="11" fill="#0B2E5C"/><text class="num" x="365" y="302" text-anchor="middle">5</text>
+    <text class="ct" x="385" y="303">规则推理引擎</text>
+    <text class="ci" x="361" y="328">· 41 条规则 / 7 大类</text>
+    <text class="ci" x="361" y="348">· 事实库 → 前向匹配 → 优先级</text>
+    <text class="ci" x="361" y="368">· 三类冲突消解：风险 / 价值 / 能力</text>
+    <text class="ci" x="361" y="388">· 每条结论可追溯到规则 ID</text>
+    <text class="ci" x="361" y="408" fill="#8A99AF">确定性推理，无模型、无 API</text>
+  </g>
+  <g>
+    <rect class="card" x="642" y="274" width="278" height="150" rx="8"/>
+    <circle cx="666" cy="298" r="11" fill="#1B5FBF"/><text class="num" x="666" y="302" text-anchor="middle">6</text>
+    <text class="ct" x="686" y="303">智能可信度评审</text>
+    <text class="ci" x="662" y="328">· 九段中文分析</text>
+    <text class="ci" x="662" y="348">· 五级文字结论 V1–V5</text>
+    <text class="ci" x="662" y="368">· 命中规则清单与依据</text>
+    <text class="ci" x="662" y="388">· 具体行动建议</text>
+    <text class="ci" x="662" y="408" fill="#8A99AF">先讲风险，再讲显著性</text>
+  </g>
+
+  <!-- 第三行 -->
+  <g>
+    <rect class="card" x="40" y="444" width="278" height="150" rx="8"/>
+    <circle cx="64" cy="468" r="11" fill="#1B5FBF"/><text class="num" x="64" y="472" text-anchor="middle">7</text>
+    <text class="ct" x="84" y="473">数据可视化</text>
+    <text class="ci" x="60" y="498">· 分组直方图、箱线图</text>
+    <text class="ci" x="60" y="518">· 均值 / 转化率及置信区间</text>
+    <text class="ci" x="60" y="538">· 差异森林图（叠加 MME 判定带）</text>
+    <text class="ci" x="60" y="558">· 功效曲线、分类柱状图</text>
+    <text class="ci" x="60" y="578" fill="#8A99AF">自研 SVG，零图表库依赖</text>
+  </g>
+  <g>
+    <rect class="card" x="341" y="444" width="278" height="150" rx="8"/>
+    <circle cx="365" cy="468" r="11" fill="#1B5FBF"/><text class="num" x="365" y="472" text-anchor="middle">8</text>
+    <text class="ct" x="385" y="473">报告导出</text>
+    <text class="ci" x="361" y="498">· 复制到剪贴板</text>
+    <text class="ci" x="361" y="518">· 下载 Markdown / 纯文本</text>
+    <text class="ci" x="361" y="538">· 打印或存为 PDF（A4 分页）</text>
+    <text class="ci" x="361" y="558">· 十章结构：信息 → 数据 → 方法</text>
+    <text class="ci" x="361" y="578" fill="#8A99AF">→ 指标 → 图表 → 评审 → 规则 → 风险 → 行动</text>
+  </g>
+  <g>
+    <rect class="card" x="642" y="444" width="278" height="150" rx="8"/>
+    <circle cx="666" cy="468" r="11" fill="#1B5FBF"/><text class="num" x="666" y="472" text-anchor="middle">9</text>
+    <text class="ct" x="686" y="473">统计知识帮助</text>
+    <text class="ci" x="662" y="498">· 10 条内置词条</text>
+    <text class="ci" x="662" y="518">· p 值 / 区间 / 效应量 / 功效</text>
+    <text class="ci" x="662" y="538">· MME 怎么定、多重比较</text>
+    <text class="ci" x="662" y="558">· 每条都配一个常见误读</text>
+    <text class="ci" x="662" y="578" fill="#8A99AF">面向第一次接触 A/B 测试的人</text>
+  </g>
+
+  <text x="40" y="626" font-size="11.5" fill="#6B7C95">模块划分原则：每个模块只做一件事，且都能脱离 DOM 单独测试。5 号模块是本项目的核心差异点——它把"统计判断"从人的经验里搬到可枚举的规则表里。</text>
+  <text x="40" y="648" font-size="11.5" fill="#6B7C95">模块 4 与 5 之间通过 facts 事实库解耦：计算层只生产事实，推理层只消费事实，因此规则增删不影响统计计算。</text>
+  <text x="40" y="676" font-size="11" fill="#9AA8BC">浙江工商大学《人工智能基础与应用》课程大作业 · 2026</text>
+</svg>

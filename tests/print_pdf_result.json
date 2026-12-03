@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-02T14:18:01.222Z",
+  "engine": "Microsoft Edge headless + CDP Page.printToPDF",
+  "printSheet": {
+    "exists": true,
+    "h1": "A/B 测试分析报告",
+    "h2Count": 10,
+    "tableCount": 4,
+    "textLen": 3799,
+    "h2List": [
+      "一、实验基本信息",
+      "二、数据概况",
+      "三、检验方法与选择依据",
+      "四、核心统计指标",
+      "五、数据可视化",
+      "六、智能可信度评审",
+      "七、规则推理依据",
+      "八、潜在风险与局限性",
+      "九、后续行动建议",
+      "十、说明"
+    ]
+  },
+  "pdf": {
+    "file": "11_打印PDF样本.pdf",
+    "bytes": 372891,
+    "pages": 4,
+    "paper": "A4 portrait"
+  },
+  "pass": true
+}

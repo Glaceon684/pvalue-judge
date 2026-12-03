@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8FA3BF"/>
+    </marker>
+    <style>
+      .band{fill:#F7F9FC;stroke:#D7DEE8;stroke-width:1.2;rx:10}
+      .lab{font-size:13px;fill:#5A6B85;letter-spacing:.5px}
+      .chip{fill:#FFFFFF;stroke:#C9D4E3;stroke-width:1.1}
+      .chipT{font-size:12.5px;fill:#16233A}
+      .chipS{font-size:10.5px;fill:#6B7C95}
+      .note{font-size:11px;fill:#6B7C95}
+      .flow{stroke:#8FA3BF;stroke-width:1.4;fill:none;marker-end:url(#ar)}
+    </style>
+  </defs>
+
+  <rect width="960" height="700" fill="#FFFFFF"/>
+
+  <!-- 界面层 -->
+  <rect class="band" x="60" y="26" width="840" height="88" rx="10"/>
+  <text class="lab" x="80" y="50">① 界面层　index.html · style.css</text>
+  <rect class="chip" x="80" y="60" width="176" height="40" rx="6"/>
+  <text class="chipT" x="168" y="78" text-anchor="middle">导航 / 输入区</text>
+  <text class="chipS" x="168" y="92" text-anchor="middle">手动 · CSV · 示例</text>
+  <rect class="chip" x="272" y="60" width="176" height="40" rx="6"/>
+  <text class="chipT" x="360" y="78" text-anchor="middle">结果区</text>
+  <text class="chipS" x="360" y="92" text-anchor="middle">方法 · 指标 · 图表 · 评审</text>
+  <rect class="chip" x="464" y="60" width="176" height="40" rx="6"/>
+  <text class="chipT" x="552" y="78" text-anchor="middle">报告区 / 知识帮助</text>
+  <text class="chipS" x="552" y="92" text-anchor="middle">导出 · 打印 · 10 条词条</text>
+  <rect class="chip" x="656" y="60" width="226" height="40" rx="6"/>
+  <text class="chipT" x="769" y="78" text-anchor="middle">响应式与打印样式</text>
+  <text class="chipS" x="769" y="92" text-anchor="middle">3 断点 · @media print · @page A4</text>
+
+  <line class="flow" x1="480" y1="114" x2="480" y2="146"/>
+
+  <!-- 控制层 -->
+  <rect class="band" x="60" y="150" width="840" height="96" rx="10"/>
+  <text class="lab" x="80" y="174">② 控制层　app.js（状态机 + 事件 + 渲染调度）</text>
+  <rect class="chip" x="80" y="184" width="196" height="46" rx="6"/>
+  <text class="chipT" x="178" y="203" text-anchor="middle">state 单一状态对象</text>
+  <text class="chipS" x="178" y="218" text-anchor="middle">dataset / result / review / report</text>
+  <rect class="chip" x="292" y="184" width="196" height="46" rx="6"/>
+  <text class="chipT" x="390" y="203" text-anchor="middle">输入绑定</text>
+  <text class="chipS" x="390" y="218" text-anchor="middle">粘贴 · 上传 · 参数 · 设计</text>
+  <rect class="chip" x="504" y="184" width="196" height="46" rx="6"/>
+  <text class="chipT" x="602" y="203" text-anchor="middle">runPipeline()</text>
+  <text class="chipS" x="602" y="218" text-anchor="middle">唯一计算入口</text>
+  <rect class="chip" x="716" y="184" width="166" height="46" rx="6"/>
+  <text class="chipT" x="799" y="203" text-anchor="middle">渲染 / 导出</text>
+  <text class="chipS" x="799" y="218" text-anchor="middle">DOM · 剪贴板 · 打印</text>
+
+  <line class="flow" x1="480" y1="246" x2="480" y2="284"/>
+
+  <!-- 分析层 -->
+  <rect class="band" x="60" y="288" width="840" height="120" rx="10"/>
+  <text class="lab" x="80" y="312">③ 分析层　五个纯函数模块，不依赖 DOM</text>
+  <rect class="chip" x="80" y="322" width="152" height="72" rx="6"/>
+  <text class="chipT" x="156" y="342" text-anchor="middle">data-processing</text>
+  <text class="chipS" x="156" y="360" text-anchor="middle">解析 · 类型推断</text>
+  <text class="chipS" x="156" y="376" text-anchor="middle">质量检测（不删值）</text>
+  <rect class="chip" x="244" y="322" width="152" height="72" rx="6"/>
+  <text class="chipT" x="320" y="342" text-anchor="middle">analysis</text>
+  <text class="chipS" x="320" y="360" text-anchor="middle">方法推荐 · 指标</text>
+  <text class="chipS" x="320" y="376" text-anchor="middle">功效 · facts 事实库</text>
+  <rect class="chip" x="408" y="322" width="152" height="72" rx="6"/>
+  <text class="chipT" x="484" y="342" text-anchor="middle">rules</text>
+  <text class="chipS" x="484" y="360" text-anchor="middle">41 条规则</text>
+  <text class="chipS" x="484" y="376" text-anchor="middle">7 大类 · 可枚举</text>
+  <rect class="chip" x="572" y="322" width="152" height="72" rx="6"/>
+  <text class="chipT" x="648" y="342" text-anchor="middle">reasoning</text>
+  <text class="chipS" x="648" y="360" text-anchor="middle">前向推理</text>
+  <text class="chipS" x="648" y="376" text-anchor="middle">冲突消解 · 九段叙述</text>
+  <rect class="chip" x="736" y="322" width="146" height="72" rx="6"/>
+  <text class="chipT" x="809" y="342" text-anchor="middle">charts</text>
+  <text class="chipS" x="809" y="360" text-anchor="middle">自研 SVG</text>
+  <text class="chipS" x="809" y="376" text-anchor="middle">6 类图表 · hover</text>
+
+  <line class="flow" x1="480" y1="408" x2="480" y2="446"/>
+
+  <!-- 计算底座 -->
+  <rect class="band" x="60" y="450" width="840" height="104" rx="10" fill="#F1F5FB" stroke="#BFD0E6"/>
+  <text class="lab" x="80" y="474">④ 计算底座　statistics.js（零第三方依赖）</text>
+  <rect class="chip" x="80" y="484" width="176" height="56" rx="6"/>
+  <text class="chipT" x="168" y="504" text-anchor="middle">特殊函数</text>
+  <text class="chipS" x="168" y="520" text-anchor="middle">logGamma · gammaP · betaI</text>
+  <rect class="chip" x="272" y="484" width="176" height="56" rx="6"/>
+  <text class="chipT" x="360" y="504" text-anchor="middle">分布 CDF / 分位数</text>
+  <text class="chipS" x="360" y="520" text-anchor="middle">z · t · χ² · 非中心 t</text>
+  <rect class="chip" x="464" y="484" width="176" height="56" rx="6"/>
+  <text class="chipT" x="552" y="504" text-anchor="middle">检验与效应量</text>
+  <text class="chipS" x="552" y="520" text-anchor="middle">Welch · MWU · χ² · Fisher</text>
+  <rect class="chip" x="656" y="484" width="226" height="56" rx="6"/>
+  <text class="chipT" x="769" y="504" text-anchor="middle">区间与功效</text>
+  <text class="chipS" x="769" y="520" text-anchor="middle">HL · Newcombe · Wilson · 样本量</text>
+
+  <line class="flow" x1="480" y1="554" x2="480" y2="592"/>
+
+  <!-- 输出层 -->
+  <rect class="band" x="60" y="596" width="840" height="80" rx="10"/>
+  <text class="lab" x="80" y="620">⑤ 输出层　report.js（一份 collect 结构，四种格式）</text>
+  <rect class="chip" x="80" y="630" width="186" height="34" rx="6"/>
+  <text class="chipT" x="173" y="651" text-anchor="middle">结构化 data 对象</text>
+  <rect class="chip" x="282" y="630" width="186" height="34" rx="6"/>
+  <text class="chipT" x="375" y="651" text-anchor="middle">Markdown</text>
+  <rect class="chip" x="484" y="630" width="186" height="34" rx="6"/>
+  <text class="chipT" x="577" y="651" text-anchor="middle">纯文本 TXT</text>
+  <rect class="chip" x="686" y="630" width="196" height="34" rx="6"/>
+  <text class="chipT" x="784" y="651" text-anchor="middle">HTML（预览 / 打印 PDF）</text>
+
+  <!-- 右侧说明 -->
+  <text class="note" x="60" y="694">单向数据流：原始输入 → Dataset → Result → Review → Report，每一步均为纯函数，同样输入必得同样输出。</text>
+</svg>

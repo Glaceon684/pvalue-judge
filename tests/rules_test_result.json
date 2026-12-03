@@ -1,0 +1,149 @@
+{
+ "generatedAt": "2026-12-02T14:18:12.435Z",
+ "ruleCount": 41,
+ "total": 14,
+ "pass": 14,
+ "fail": 0,
+ "cases": [
+  {
+   "name": "p 值较小且达到实际价值门槛",
+   "expectRules": "SIG-01, VAL-01, SUM-02",
+   "firedRules": "SUM-02, VAL-01, PWR-03, SIG-01, DES-07, SIG-04, PWR-05",
+   "expectVerdict": "V1",
+   "actualVerdict": "V1",
+   "missing": "—",
+   "pass": "通过",
+   "note": "均值差约 3.96，阈值 2.5，区间 [2.89, 5.03] 整体超过阈值"
+  },
+  {
+   "name": "p 值较小但效应量远小于阈值",
+   "expectRules": "SIG-01, SUM-03",
+   "firedRules": "SUM-03, VAL-02, SIG-03, PWR-03, SIG-01, DES-07, PWR-05",
+   "expectVerdict": "V2",
+   "actualVerdict": "V2",
+   "missing": "—",
+   "pass": "通过",
+   "note": "大样本使 p 很小，但 0.2 的差异远低于阈值 2"
+  },
+  {
+   "name": "p 值较大且统计功效严重不足",
+   "expectRules": "SIG-02, PWR-01, SUM-04",
+   "firedRules": "SUM-04, PWR-01, UNC-02, VAL-04, PWR-04, UNC-04, UNC-01, SIG-02, DES-07, PWR-05",
+   "expectVerdict": "V3",
+   "actualVerdict": "V3",
+   "missing": "—",
+   "pass": "通过",
+   "note": "样本量 12，阈值效应下功效不足"
+  },
+  {
+   "name": "p 值较大但置信区间很窄（可视为实际等价）",
+   "expectRules": "SIG-02, VAL-03, SUM-06",
+   "firedRules": "SUM-06, VAL-03, UNC-03, UNC-04, PWR-03, UNC-01, SIG-02, DES-07, PWR-05",
+   "expectVerdict": "V3",
+   "actualVerdict": "V3",
+   "missing": "—",
+   "pass": "通过",
+   "note": "区间宽度远小于阈值，支持\"未达到实际意义\""
+  },
+  {
+   "name": "置信区间过宽导致不确定性大",
+   "expectRules": "UNC-02",
+   "firedRules": "SUM-04, PWR-01, UNC-02, VAL-04, PWR-04, UNC-04, UNC-01, SIG-02, DES-07, PWR-05",
+   "expectVerdict": "—",
+   "actualVerdict": "V3",
+   "missing": "—",
+   "pass": "通过",
+   "note": "大波动小样本，区间宽度显著超过阈值"
+  },
+  {
+   "name": "常数数据（零方差）触发高风险",
+   "expectRules": "DQ-05, SUM-01",
+   "firedRules": "SUM-01, DQ-05, DQ-03, DES-07",
+   "expectVerdict": "V5",
+   "actualVerdict": "V5",
+   "missing": "—",
+   "pass": "通过",
+   "note": "两组均为常数，检验无法计算"
+  },
+  {
+   "name": "样本量过小触发高风险",
+   "expectRules": "DQ-03, SUM-01",
+   "firedRules": "SUM-01, DQ-03, PWR-01, UNC-02, VAL-04, DQ-02, PWR-04, SIG-03, SIG-01, DES-07, PWR-05",
+   "expectVerdict": "V5",
+   "actualVerdict": "V5",
+   "missing": "—",
+   "pass": "通过",
+   "note": "最小一组 n=6"
+  },
+  {
+   "name": "未填写实验设计信息（应提示无法判断）",
+   "expectRules": "DES-07",
+   "firedRules": "SUM-02, VAL-01, PWR-06, SIG-01, DES-07, SIG-04, PWR-05",
+   "expectVerdict": "V1",
+   "actualVerdict": "V1",
+   "missing": "—",
+   "pass": "通过",
+   "note": "未提供设计信息时不编造结论，仅提示无法判断"
+  },
+  {
+   "name": "分组非随机触发设计风险",
+   "expectRules": "DES-03, SUM-01",
+   "firedRules": "SUM-01, DES-03, VAL-04, PWR-03, SIG-01, SIG-04, PWR-05",
+   "expectVerdict": "V5",
+   "actualVerdict": "V5",
+   "missing": "—",
+   "pass": "通过",
+   "note": "非随机分组使因果解释不可靠"
+  },
+  {
+   "name": "多重比较未校正触发设计风险",
+   "expectRules": "DES-01, SUM-01",
+   "firedRules": "SUM-01, VAL-01, DES-01, PWR-03, SIG-01, SIG-04, PWR-05",
+   "expectVerdict": "V5",
+   "actualVerdict": "V5",
+   "missing": "—",
+   "pass": "通过",
+   "note": "10 个指标同时检验时假阳性风险升高"
+  },
+  {
+   "name": "多条规则同时触发（离群值 + 区间过宽 + 不显著）",
+   "expectRules": "SIG-02, DQ-02, UNC-02",
+   "firedRules": "SUM-04, PWR-01, UNC-02, DQ-07, VAL-04, DQ-02, PWR-04, UNC-04, UNC-01, SIG-02, DES-07, PWR-05",
+   "expectVerdict": "—",
+   "actualVerdict": "V3",
+   "missing": "—",
+   "pass": "通过",
+   "note": "离群值抬高方差，区间过宽导致无法判定差异"
+  },
+  {
+   "name": "显著结论与严重数据问题冲突时以风险优先",
+   "expectRules": "SUM-01, DQ-03, SIG-01",
+   "firedRules": "SUM-01, DQ-03, VAL-01, PWR-06, SIG-01, DES-07, PWR-05",
+   "expectVerdict": "V5",
+   "actualVerdict": "V5",
+   "missing": "—",
+   "pass": "通过",
+   "note": "p 显著但样本量过小，结论降级为\"分析风险\""
+  },
+  {
+   "name": "显著性水平从 0.05 改为 0.01 后结论改变",
+   "expectRules": "SIG-02",
+   "firedRules": "SUM-04, PWR-01, UNC-02, VAL-04, PWR-04, SIG-02, DES-07, PWR-05",
+   "expectVerdict": "—",
+   "actualVerdict": "V3",
+   "missing": "—",
+   "pass": "通过",
+   "note": "α=0.01 时 p 不再显著（同一批数据）"
+  },
+  {
+   "name": "最小有意义效应从 1 改为 8 后结论由 V1 变为 V2",
+   "expectRules": "VAL-02, SUM-03",
+   "firedRules": "SUM-03, VAL-02, PWR-03, SIG-01, DES-07, SIG-04, PWR-05",
+   "expectVerdict": "V2",
+   "actualVerdict": "V2",
+   "missing": "—",
+   "pass": "通过",
+   "note": "同一数据在更严格阈值下不再具备实际价值"
+  }
+ ]
+}
