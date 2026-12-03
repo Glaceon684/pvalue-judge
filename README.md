@@ -7,6 +7,8 @@
 
 打开 `index.html` 就能用，不需要安装、不需要联网、不需要任何 API Key。
 
+**在线演示**：https://glaceon684.github.io/pvalue-judge/
+
 ---
 
 ## 一、它解决什么问题
